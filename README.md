@@ -1,18 +1,18 @@
 # EDA-Toolkit
 
-Quelques fonctions utilitaires pour explorer rapidement un nouveau dataset avant de commencer une vraie analyse. Rien de sophistiqué, mais ça couvre les bases : structure, qualité des données, distributions, corrélations et outliers.
+A handful of helper functions to quickly explore a new dataset before diving into real analysis. Nothing fancy, but it covers the basics: structure, data quality, distributions, correlations, and outliers.
 
 ## Installation
 
-Aucune dépendance particulière à installer, à part `pandas` et `numpy` :
+No special dependencies besides `pandas` and `numpy`:
 
 ```bash
 pip install pandas numpy
 ```
 
-Puis copiez `eda_toolkit_simple.py` dans votre projet.
+Then just copy `eda_toolkit_simple.py` into your project.
 
-## Utilisation
+## Usage
 
 ```python
 import pandas as pd
@@ -21,26 +21,26 @@ from eda_toolkit_simple import run_eda
 df = pd.read_csv("data.csv")
 run_eda(df)
 
-# si vous connaissez la clé primaire, vous pouvez la préciser
+# if you know the primary key column, you can pass it in
 run_eda(df, key_col="user_id")
 ```
 
-`run_eda` enchaîne automatiquement toutes les vérifications ci-dessous et affiche un rapport dans la console.
+`run_eda` automatically runs all the checks below in order and prints a report to the console.
 
-## Fonctions disponibles
+## Available functions
 
-| Fonction | Description |
+| Function | Description |
 |---|---|
-| `check_structure(df, key_col=None)` | Nombre de lignes/colonnes, types de colonnes, et validation de la clé primaire si `key_col` est fourni. |
-| `check_quality(df)` | Pourcentage de valeurs manquantes par colonne, détection de valeurs "placeholder" (`n/a`, `tbd`, `999999`, ...), et un flag d'alerte par colonne. Retourne un `DataFrame`. |
-| `check_distributions(df)` | Statistiques descriptives et skewness pour les colonnes numériques, top valeurs pour les colonnes catégorielles/texte, et plage min/max pour les colonnes de dates. |
-| `check_correlations(df, threshold=0.7)` | Liste les paires de colonnes numériques dont la corrélation dépasse le seuil donné. |
-| `check_outliers(df, iqr_multiplier=1.5)` | Détecte les outliers par colonne numérique via la méthode IQR. Retourne un `DataFrame` récapitulatif. |
-| `run_eda(df, key_col=None)` | Lance toutes les vérifications ci-dessus dans l'ordre. |
+| `check_structure(df, key_col=None)` | Row/column counts, column type breakdown, and primary key validation if `key_col` is given. |
+| `check_quality(df)` | Percentage of missing values per column, detection of "placeholder" values (`n/a`, `tbd`, `999999`, ...), and a warning flag per column. Returns a `DataFrame`. |
+| `check_distributions(df)` | Descriptive stats and skewness for numeric columns, top values for categorical/text columns, and min/max range for date columns. |
+| `check_correlations(df, threshold=0.7)` | Lists pairs of numeric columns whose correlation exceeds the given threshold. |
+| `check_outliers(df, iqr_multiplier=1.5)` | Detects outliers per numeric column using the IQR method. Returns a summary `DataFrame`. |
+| `run_eda(df, key_col=None)` | Runs all the checks above, in order. |
 
-Chaque fonction peut aussi être appelée séparément si vous ne voulez qu'une partie du rapport.
+Each function can also be called on its own if you only want part of the report.
 
-## Exemple de sortie
+## Example output
 
 ```
 ========================================
@@ -58,8 +58,8 @@ QUALITY
 ...
 ```
 
-## Limites
+## Limitations
 
-- La détection des valeurs "placeholder" est basée sur une liste fixe (`PLACEHOLDER_VALUES`), pas exhaustive.
-- La détection des outliers utilise uniquement la méthode IQR (pas de z-score, pas d'isolation forest, etc.).
-- Pensé pour une exploration rapide en console, pas pour générer des rapports ou graphiques.
+- Placeholder value detection relies on a fixed list (`PLACEHOLDER_VALUES`), not exhaustive.
+- Outlier detection only uses the IQR method (no z-score, isolation forest, etc.).
+- Meant for quick console-based exploration, not for generating reports or charts.
